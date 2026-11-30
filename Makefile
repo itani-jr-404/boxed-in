@@ -23,9 +23,12 @@ bot.o: bot.c bot.h board.h
 input.o: input.c input.h
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-.PHONY: clean valgrind gdb
+botmatch: tests/botmatch.c bot.o board.o
+	$(CC) $(CFLAGS) -o $@ $^
+
+.PHONY: clean valgrind gdb match
 clean:
-	rm -f *.o $(OUTPUT)
+	rm -f *.o $(OUTPUT) botmatch
 
 valgrind: $(OUTPUT)
 	valgrind $(VFLAGS) ./$(OUTPUT) < tests/win_game.txt
@@ -36,3 +39,6 @@ valgrind: $(OUTPUT)
 
 gdb: $(OUTPUT)
 	gdb -x debug/commands.gdb ./$(OUTPUT)
+
+match: botmatch
+	./botmatch 100
