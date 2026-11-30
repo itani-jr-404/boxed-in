@@ -1,0 +1,34 @@
+Breakpoint 1 at 0x2700: file bot.c, line 195.
+Breakpoint 2 at 0x2ce0: file bot.c, line 305.
+
+Breakpoint 1, safeMove (bot=0xaaaab0240060, drawn=17906394991009, safe=0xffffce779ac0, count=21) at bot.c:195
+195	{
+bot = 0xaaaab0240060
+drawn = 17906394991009
+safe = 0xffffce779ac0
+count = 21
+0x0000aaaab0222a44 in quickMove (bot=0xaaaab0240060, drawn=17906394991009) at bot.c:245
+245	        return safeMove(bot, drawn, safe, count);
+Value returned is $1 = 41
+
+Breakpoint 2, startSearch (bot=0xaaaab0240060, drawn=376485985918911) at bot.c:305
+305	    int line, count = 0;
+#0  startSearch (bot=0xaaaab0240060, drawn=376485985918911) at bot.c:305
+#1  0x0000aaaab02230d8 in chooseMove (bot=0xaaaab0240060, board=0xaaaab0240c60, r1=0xffffce779c00, c1=0xffffce779c04, r2=0xffffce779c08, c2=0xffffce779c0c) at bot.c:381
+#2  0x0000aaaab02210ec in runGame (game=0xffffce779c78) at game.c:87
+#3  0x0000aaaab0220cb0 in main () at main.c:47
+chooseMove (bot=0xaaaab0240060, board=0xaaaab0240c60, r1=0xffffce779c00, c1=0xffffce779c04, r2=0xffffce779c08, c2=0xffffce779c0c) at bot.c:383
+383	    if (bot->results != NULL) {
+Value returned is $2 = 1
+$3 = 19
+$4 = {6, 13, 14, 15, 16, 17, 19, 23, 25, 26, 31, 33, 34, 36, 39, 40, 43, 45, 47}
+Breakpoint 3 at 0xaaaab0222e8c: file bot.c, line 339.
+
+Breakpoint 3, searchMove (bot=0xaaaab0240060, drawn=376485985918911) at bot.c:339
+339	    unsigned long index = 0;
+0x0000aaaab02230f4 in chooseMove (bot=0xaaaab0240060, board=0xaaaab0240c60, r1=0xffffce779c00, c1=0xffffce779c04, r2=0xffffce779c08, c2=0xffffce779c0c) at bot.c:384
+384	        line = searchMove(bot, drawn);
+Value returned is $5 = 31
+$6 = 5
+Kill the program being debugged? (y or n) [answered Y; input not from terminal]
+[Inferior 1 (process 38) killed]

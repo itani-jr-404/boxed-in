@@ -1,0 +1,101 @@
+Game 1 (hard bot first): hard bot 15, greedy 5
+Game 2 (greedy first): hard bot 12, greedy 8
+Game 3 (hard bot first): hard bot 17, greedy 3
+Game 4 (greedy first): hard bot 13, greedy 7
+Game 5 (hard bot first): hard bot 15, greedy 5
+Game 6 (greedy first): hard bot 17, greedy 3
+Game 7 (hard bot first): hard bot 11, greedy 9
+Game 8 (greedy first): hard bot 15, greedy 5
+Game 9 (hard bot first): hard bot 8, greedy 12
+Game 10 (greedy first): hard bot 14, greedy 6
+Game 11 (hard bot first): hard bot 15, greedy 5
+Game 12 (greedy first): hard bot 13, greedy 7
+Game 13 (hard bot first): hard bot 16, greedy 4
+Game 14 (greedy first): hard bot 16, greedy 4
+Game 15 (hard bot first): hard bot 12, greedy 8
+Game 16 (greedy first): hard bot 12, greedy 8
+Game 17 (hard bot first): hard bot 11, greedy 9
+Game 18 (greedy first): hard bot 11, greedy 9
+Game 19 (hard bot first): hard bot 16, greedy 4
+Game 20 (greedy first): hard bot 10, greedy 10
+Game 21 (hard bot first): hard bot 16, greedy 4
+Game 22 (greedy first): hard bot 14, greedy 6
+Game 23 (hard bot first): hard bot 17, greedy 3
+Game 24 (greedy first): hard bot 14, greedy 6
+Game 25 (hard bot first): hard bot 17, greedy 3
+Game 26 (greedy first): hard bot 16, greedy 4
+Game 27 (hard bot first): hard bot 14, greedy 6
+Game 28 (greedy first): hard bot 14, greedy 6
+Game 29 (hard bot first): hard bot 12, greedy 8
+Game 30 (greedy first): hard bot 9, greedy 11
+Game 31 (hard bot first): hard bot 12, greedy 8
+Game 32 (greedy first): hard bot 16, greedy 4
+Game 33 (hard bot first): hard bot 3, greedy 17
+Game 34 (greedy first): hard bot 15, greedy 5
+Game 35 (hard bot first): hard bot 16, greedy 4
+Game 36 (greedy first): hard bot 14, greedy 6
+Game 37 (hard bot first): hard bot 13, greedy 7
+Game 38 (greedy first): hard bot 13, greedy 7
+Game 39 (hard bot first): hard bot 14, greedy 6
+Game 40 (greedy first): hard bot 11, greedy 9
+Game 41 (hard bot first): hard bot 16, greedy 4
+Game 42 (greedy first): hard bot 10, greedy 10
+Game 43 (hard bot first): hard bot 15, greedy 5
+Game 44 (greedy first): hard bot 7, greedy 13
+Game 45 (hard bot first): hard bot 13, greedy 7
+Game 46 (greedy first): hard bot 11, greedy 9
+Game 47 (hard bot first): hard bot 15, greedy 5
+Game 48 (greedy first): hard bot 14, greedy 6
+Game 49 (hard bot first): hard bot 16, greedy 4
+Game 50 (greedy first): hard bot 10, greedy 10
+Game 51 (hard bot first): hard bot 4, greedy 16
+Game 52 (greedy first): hard bot 14, greedy 6
+Game 53 (hard bot first): hard bot 11, greedy 9
+Game 54 (greedy first): hard bot 16, greedy 4
+Game 55 (hard bot first): hard bot 16, greedy 4
+Game 56 (greedy first): hard bot 11, greedy 9
+Game 57 (hard bot first): hard bot 10, greedy 10
+Game 58 (greedy first): hard bot 15, greedy 5
+Game 59 (hard bot first): hard bot 13, greedy 7
+Game 60 (greedy first): hard bot 12, greedy 8
+Game 61 (hard bot first): hard bot 15, greedy 5
+Game 62 (greedy first): hard bot 16, greedy 4
+Game 63 (hard bot first): hard bot 12, greedy 8
+Game 64 (greedy first): hard bot 11, greedy 9
+Game 65 (hard bot first): hard bot 12, greedy 8
+Game 66 (greedy first): hard bot 13, greedy 7
+Game 67 (hard bot first): hard bot 12, greedy 8
+Game 68 (greedy first): hard bot 14, greedy 6
+Game 69 (hard bot first): hard bot 17, greedy 3
+Game 70 (greedy first): hard bot 8, greedy 12
+Game 71 (hard bot first): hard bot 7, greedy 13
+Game 72 (greedy first): hard bot 15, greedy 5
+Game 73 (hard bot first): hard bot 14, greedy 6
+Game 74 (greedy first): hard bot 15, greedy 5
+Game 75 (hard bot first): hard bot 10, greedy 10
+Game 76 (greedy first): hard bot 13, greedy 7
+Game 77 (hard bot first): hard bot 16, greedy 4
+Game 78 (greedy first): hard bot 14, greedy 6
+Game 79 (hard bot first): hard bot 12, greedy 8
+Game 80 (greedy first): hard bot 15, greedy 5
+Game 81 (hard bot first): hard bot 14, greedy 6
+Game 82 (greedy first): hard bot 13, greedy 7
+Game 83 (hard bot first): hard bot 10, greedy 10
+Game 84 (greedy first): hard bot 11, greedy 9
+Game 85 (hard bot first): hard bot 15, greedy 5
+Game 86 (greedy first): hard bot 13, greedy 7
+Game 87 (hard bot first): hard bot 16, greedy 4
+Game 88 (greedy first): hard bot 14, greedy 6
+Game 89 (hard bot first): hard bot 14, greedy 6
+Game 90 (greedy first): hard bot 16, greedy 4
+Game 91 (hard bot first): hard bot 15, greedy 5
+Game 92 (greedy first): hard bot 14, greedy 6
+Game 93 (hard bot first): hard bot 14, greedy 6
+Game 94 (greedy first): hard bot 13, greedy 7
+Game 95 (hard bot first): hard bot 11, greedy 9
+Game 96 (greedy first): hard bot 8, greedy 12
+Game 97 (hard bot first): hard bot 13, greedy 7
+Game 98 (greedy first): hard bot 15, greedy 5
+Game 99 (hard bot first): hard bot 17, greedy 3
+Game 100 (greedy first): hard bot 12, greedy 8
+Hard bot: 86 wins, 8 losses, 6 ties, 13.2 boxes per game
