@@ -337,9 +337,10 @@ static int startSearch(Bot *bot, LineSet drawn)
 static int searchMove(Bot *bot, LineSet drawn)
 {
     unsigned long index = 0;
-    int i, value;
+    int i, value, closed;
     int best = -1;
     int bestValue = -BOX_COUNT - 1;
+    int bestClosed = 0;
 
     for (i = 0; i < bot->searchCount; i++) {
         if (drawn & bit(bot->searchLines[i])) {
@@ -351,8 +352,12 @@ static int searchMove(Bot *bot, LineSet drawn)
             continue;
         }
         value = moveValue(bot, drawn, index, i);
-        if (value > bestValue) {
+        closed = boxesClosed(bot, drawn | bit(bot->searchLines[i]),
+                             bot->searchLines[i]);
+        /* on a tie take the box now, so we never seem to skip a free box */
+        if (value > bestValue || (value == bestValue && closed > bestClosed)) {
             bestValue = value;
+            bestClosed = closed;
             best = bot->searchLines[i];
         }
     }
