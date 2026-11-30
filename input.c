@@ -4,10 +4,9 @@
 
 #define LINE_SIZE 100
 
-int readMove(int *r1, int *c1, int *r2, int *c2)
+/* reads one line into line, returns INPUT_OK, INPUT_BAD or INPUT_END */
+static int readLine(char *line)
 {
-    char line[LINE_SIZE] = "";
-    char extra[2];
     int ch;
 
     if (fgets(line, LINE_SIZE, stdin) == NULL) {
@@ -22,8 +21,36 @@ int readMove(int *r1, int *c1, int *r2, int *c2)
         }
         return INPUT_BAD;
     }
+    return INPUT_OK;
+}
 
+int readMove(int *r1, int *c1, int *r2, int *c2)
+{
+    char line[LINE_SIZE] = "";
+    char extra[2];
+    int status;
+
+    status = readLine(line);
+    if (status != INPUT_OK) {
+        return status;
+    }
     if (sscanf(line, "%d %d %d %d %1s", r1, c1, r2, c2, extra) != 4) {
+        return INPUT_BAD;
+    }
+    return INPUT_OK;
+}
+
+int readChoice(int *choice)
+{
+    char line[LINE_SIZE] = "";
+    char extra[2];
+    int status;
+
+    status = readLine(line);
+    if (status != INPUT_OK) {
+        return status;
+    }
+    if (sscanf(line, "%d %1s", choice, extra) != 1) {
         return INPUT_BAD;
     }
     return INPUT_OK;

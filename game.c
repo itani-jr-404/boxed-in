@@ -9,11 +9,24 @@ static char playerName(int player)
     return player == 0 ? 'A' : 'B';
 }
 
+/* "Player A", "Player B" or "The bot" */
+static const char *playerLabel(const Game *game, int player)
+{
+    if (player == 1 && game->bot != NULL) {
+        return "The bot";
+    }
+    return player == 0 ? "Player A" : "Player B";
+}
+
 static void printScores(const Game *game)
 {
     printf("%s\n", STARS);
     printf("Player A score: %d\n", game->scores[0]);
-    printf("Player B score: %d\n", game->scores[1]);
+    if (game->bot != NULL) {
+        printf("Bot (B) score: %d\n", game->scores[1]);
+    } else {
+        printf("Player B score: %d\n", game->scores[1]);
+    }
     printf("%s\n", STARS);
 }
 
@@ -33,21 +46,34 @@ static void printWinner(const Game *game)
 {
     printf("Game over!\n");
     if (game->scores[0] > game->scores[1]) {
-        printf("Player A wins with %d boxes.\n", game->scores[0]);
+        printf("%s wins with %d boxes.\n", playerLabel(game, 0),
+               game->scores[0]);
     } else if (game->scores[1] > game->scores[0]) {
-        printf("Player B wins with %d boxes.\n", game->scores[1]);
+        printf("%s wins with %d boxes.\n", playerLabel(game, 1),
+               game->scores[1]);
     } else {
         printf("It's a tie, %d boxes each.\n", game->scores[0]);
     }
 }
 
-int initGame(Game *game)
+int initGame(Game *game, int mode)
 {
     game->board = createBoard(BOX_ROWS, BOX_COLS);
+    game->bot = NULL;
     game->scores[0] = 0;
     game->scores[1] = 0;
     game->current = 0;
-    return game->board != NULL;
+    if (game->board == NULL) {
+        return 0;
+    }
+    if (mode == MODE_BOT) {
+        game->bot = createBot();
+        if (game->bot == NULL) {
+            endGame(game);
+            return 0;
+        }
+    }
+    return 1;
 }
 
 int runGame(Game *game)
@@ -57,23 +83,32 @@ int runGame(Game *game)
 
     printBoard(game->board);
     while (!isBoardFull(game->board)) {
-        printf("Player %c's turn. Enter the row and column of the first dot "
-               "(e.g., A0 -> 0 0) and second dot:\n",
-               playerName(game->current));
+        if (game->current == 1 && game->bot != NULL) {
+            chooseMove(game->bot, game->board, &r1, &c1, &r2, &c2);
+            printf("The bot draws a line from %d %d to %d %d\n",
+                   r1, c1, r2, c2);
+        } else {
+            printf("Player %c's turn. Enter the row and column of the first "
+                   "dot (e.g., A0 -> 0 0) and second dot:\n",
+                   playerName(game->current));
 
-        status = readMove(&r1, &c1, &r2, &c2);
-        if (status == INPUT_END) {
-            printf("\nNo more input, the game was stopped.\n");
-            return 0;
-        }
-        if (status == INPUT_BAD) {
-            printf("Invalid input: enter 4 numbers, for example 0 0 0 1\n");
-            continue;
+            status = readMove(&r1, &c1, &r2, &c2);
+            if (status == INPUT_END) {
+                printf("\nNo more input, the game was stopped.\n");
+                return 0;
+            }
+            if (status == INPUT_BAD) {
+                printf("Invalid input: enter 4 numbers, for example 0 0 0 1\n");
+                continue;
+            }
         }
 
         status = checkMove(game->board, r1, c1, r2, c2);
         if (status != MOVE_OK) {
             printMoveError(status);
+            if (game->current == 1 && game->bot != NULL) {
+                return 0; /* the bot would pick the same line again */
+            }
             continue;
         }
 
@@ -96,5 +131,7 @@ int runGame(Game *game)
 void endGame(Game *game)
 {
     freeBoard(game->board);
+    freeBot(game->bot);
     game->board = NULL;
+    game->bot = NULL;
 }
