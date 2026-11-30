@@ -1,13 +1,16 @@
 #include <stdlib.h>
 #include "bot.h"
 
+#define UNKNOWN 127
+
+static int searchValue(Bot *bot, LineSet drawn, unsigned long index);
 
 static LineSet bit(int line)
 {
     return (LineSet)1 << line;
 }
 
-Bot *createBot(void)
+Bot *createBot(int searchLimit)
 {
     Bot *bot;
     int r, c, box, i, k;
@@ -39,11 +42,20 @@ Bot *createBot(void)
         }
     }
 
+    bot->searchLimit = searchLimit;
+    bot->searchCount = 0;
+    bot->searchLines = NULL;
+    bot->results = NULL;
     return bot;
 }
 
 void freeBot(Bot *bot)
 {
+    if (bot == NULL) {
+        return;
+    }
+    free(bot->searchLines);
+    free(bot->results);
     free(bot);
 }
 
@@ -194,11 +206,127 @@ static int quickMove(const Bot *bot, LineSet drawn)
     return best;
 }
 
+/* boxes we win minus boxes the other player wins if we play searchLines[i]
+   and both sides play perfectly after that */
+static int moveValue(Bot *bot, LineSet drawn, unsigned long index, int i)
+{
+    int line, closed;
+
+    line = bot->searchLines[i];
+    drawn |= bit(line);
+    index |= 1UL << i;
+    closed = boxesClosed(bot, drawn, line);
+    if (closed > 0) {
+        return closed + searchValue(bot, drawn, index);
+    }
+    return -searchValue(bot, drawn, index);
+}
+
+static int searchValue(Bot *bot, LineSet drawn, unsigned long index)
+{
+    int i, value;
+    int best = -BOX_COUNT - 1;
+
+    if (bot->results[index] != UNKNOWN) {
+        return bot->results[index];
+    }
+    if (index == (1UL << bot->searchCount) - 1) {
+        return 0;
+    }
+
+    for (i = 0; i < bot->searchCount; i++) {
+        if (index & (1UL << i)) {
+            continue;
+        }
+        value = moveValue(bot, drawn, index, i);
+        if (value > best) {
+            best = value;
+        }
+    }
+    bot->results[index] = best;
+    return best;
+}
+
+static int startSearch(Bot *bot, LineSet drawn)
+{
+    unsigned long size, j;
+    int line, count = 0;
+
+    for (line = 0; line < LINE_COUNT; line++) {
+        if (!(drawn & bit(line))) {
+            count++;
+        }
+    }
+
+    size = 1UL << count;
+    bot->searchLines = malloc(count * sizeof(int));
+    bot->results = malloc(size);
+    if (bot->searchLines == NULL || bot->results == NULL) {
+        free(bot->searchLines);
+        free(bot->results);
+        bot->searchLines = NULL;
+        bot->results = NULL;
+        return 0;
+    }
+
+    bot->searchCount = 0;
+    for (line = 0; line < LINE_COUNT; line++) {
+        if (!(drawn & bit(line))) {
+            bot->searchLines[bot->searchCount] = line;
+            bot->searchCount++;
+        }
+    }
+    for (j = 0; j < size; j++) {
+        bot->results[j] = UNKNOWN;
+    }
+    return 1;
+}
+
+static int searchMove(Bot *bot, LineSet drawn)
+{
+    unsigned long index = 0;
+    int i, value;
+    int best = -1;
+    int bestValue = -BOX_COUNT - 1;
+
+    for (i = 0; i < bot->searchCount; i++) {
+        if (drawn & bit(bot->searchLines[i])) {
+            index |= 1UL << i;
+        }
+    }
+    for (i = 0; i < bot->searchCount; i++) {
+        if (index & (1UL << i)) {
+            continue;
+        }
+        value = moveValue(bot, drawn, index, i);
+        if (value > bestValue) {
+            bestValue = value;
+            best = bot->searchLines[i];
+        }
+    }
+    return best;
+}
+
 void chooseMove(Bot *bot, const Board *board, int *r1, int *c1, int *r2,
                 int *c2)
 {
-    int line;
+    LineSet drawn;
+    int line, left = 0;
 
-    line = quickMove(bot, readBoard(board));
+    drawn = readBoard(board);
+    for (line = 0; line < LINE_COUNT; line++) {
+        if (!(drawn & bit(line))) {
+            left++;
+        }
+    }
+
+    if (bot->results == NULL && left <= bot->searchLimit) {
+        startSearch(bot, drawn);
+    }
+    if (bot->results != NULL) {
+        line = searchMove(bot, drawn);
+    } else {
+        line = quickMove(bot, drawn);
+    }
     lineToDots(line, r1, c1, r2, c2);
 }

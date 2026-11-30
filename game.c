@@ -67,7 +67,7 @@ int initGame(Game *game, int mode)
         return 0;
     }
     if (mode == MODE_BOT) {
-        game->bot = createBot();
+        game->bot = createBot(SEARCH_LIMIT);
         if (game->bot == NULL) {
             endGame(game);
             return 0;
