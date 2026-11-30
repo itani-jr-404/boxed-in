@@ -1,4 +1,6 @@
-# Screenshots (Alpine Linux VM in UTM)
+# Screenshots (Alpine Linux VM)
+
+## Sprint 1 (UTM)
 
 | File | What it shows |
 | --- | --- |
@@ -13,3 +15,27 @@
 | `09_gdb_breakpoint.png` | GDB: breakpoint in `drawLine`, `info args`, `print *board`, `backtrace` |
 | `10_gdb_box_claimed.png` | GDB: conditional breakpoint where box (0,0) is awarded, `finish` returns 1 |
 | `11_autostart_inittab.png` | `/etc/inittab`: tty1 runs the game instead of a login prompt |
+
+## Sprint 2 (`sprint2/`)
+
+Taken in the same Alpine VM disk, booted with QEMU, after cloning the repo on
+tty2 and installing the new build.
+
+| File | What it shows |
+| --- | --- |
+| `01_boot_into_menu.png` | After a reboot the VM opens straight into the new menu, no login |
+| `02_bot_replies.png` | Playing against the bot on tty1: every bot move is printed with the scores and the board |
+| `03_invalid_moves.png` | Against the bot: text, out of range, not adjacent and already drawn moves are rejected |
+| `04_invalid_menu_choice.png` | The menu rejects `abc`, `3`, `1 2` and an empty line |
+| `05_compile.png` | `make clean && make` builds the five files, including `bot.c`, with no warnings |
+| `06_bot_wins.png` | The end of `tests/bot_game.txt`: the bot wins 12 to 8 |
+| `07_bot_gives_two_boxes.png` | The bot draws (3,0)-(4,0) and gives away two boxes instead of taking one, so it keeps control |
+| `08_valgrind_bot_game.png` | Valgrind on a full bot game: 26 allocs, 26 frees, 0 errors |
+| `09_valgrind_bot_bad_input.png` | Valgrind on bad input against the bot, ending mid-game: no leaks, 0 errors |
+| `10_make_valgrind_all.png` | `make valgrind` on all five test files: 0 errors on each |
+| `11_gdb_start_search.png` | GDB: `startSearch` is called from `chooseMove` with 19 lines left, `print` of those lines |
+| `12_gdb_search_move.png` | GDB: `searchMove` returns line 31 and `searchValue` says the bot ends 5 boxes ahead |
+| `13_gdb_safe_move.png` | GDB: conditional breakpoint `safeMove if count <= 24`, `info args`, `finish` |
+| `14_botmatch.png` | `make match`: against a greedy player the bot wins 86, loses 8, ties 6 of 100 games |
+| `15_alpine_and_git.png` | Alpine 3.24.4 on aarch64 and the Sprint 2 commits in the cloned repo |
+| `16_install_and_autostart.png` | The new build copied to `/usr/local/bin`, and tty1 still runs the game in `/etc/inittab` |

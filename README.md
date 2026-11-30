@@ -41,7 +41,7 @@ an existing line) is rejected and the same player is asked again.
 | `input.c/h` | reads one move or a menu choice from the keyboard |
 | `tests/` | input files used for testing and Valgrind, `botmatch.c` |
 | `debug/` | GDB commands, Valgrind and GDB output, debugging notes |
-| `screenshots/` | screenshots from the Alpine VM: game, build, Valgrind, GDB |
+| `screenshots/` | screenshots from the Alpine VM: game, build, Valgrind, GDB (Sprint 2 in `sprint2/`) |
 | `alpine/setup.sh` | sets up the Alpine VM to start the game on boot |
 
 ## Debugging
