@@ -2,6 +2,7 @@
 #include "bot.h"
 
 #define UNKNOWN 127
+#define SAFE_LIMIT 24
 
 static int searchValue(Bot *bot, LineSet drawn, unsigned long index);
 
@@ -167,6 +168,57 @@ static int boxesGiven(const Bot *bot, LineSet drawn, int line)
     return given;
 }
 
+/* 1 if the player to move can make the last safe move, so that the other
+   player is the first one who has to give boxes away */
+static int winsSafeGame(const Bot *bot, LineSet drawn, const int safe[],
+                        int count, unsigned long index, char *seen)
+{
+    int i;
+    int result = 2;
+
+    if (seen[index] != 0) {
+        return seen[index] == 1;
+    }
+    for (i = 0; i < count && result == 2; i++) {
+        if (!(index & (1UL << i)) && isSafe(bot, drawn, safe[i])
+            && !winsSafeGame(bot, drawn | bit(safe[i]), safe, count,
+                             index | (1UL << i), seen)) {
+            result = 1;
+        }
+    }
+    seen[index] = result;
+    return result == 1;
+}
+
+/* picks a safe line that lets us make the last safe move, if we can */
+static int safeMove(const Bot *bot, LineSet drawn, const int safe[], int count)
+{
+    int good[LINE_COUNT];
+    char *seen;
+    int i, goodCount = 0;
+
+    if (bot->searchLimit == 0 || count > SAFE_LIMIT) {
+        return safe[rand() % count];
+    }
+    seen = calloc(1UL << count, 1);
+    if (seen == NULL) {
+        return safe[rand() % count];
+    }
+
+    for (i = 0; i < count; i++) {
+        if (!winsSafeGame(bot, drawn | bit(safe[i]), safe, count, 1UL << i,
+                          seen)) {
+            good[goodCount] = safe[i];
+            goodCount++;
+        }
+    }
+    free(seen);
+    if (goodCount > 0) {
+        return good[rand() % goodCount];
+    }
+    return safe[rand() % count];
+}
+
 /* take a box if there is one, else a safe line, else the smallest gift */
 static int quickMove(const Bot *bot, LineSet drawn)
 {
@@ -190,7 +242,7 @@ static int quickMove(const Bot *bot, LineSet drawn)
         }
     }
     if (count > 0) {
-        return safe[rand() % count];
+        return safeMove(bot, drawn, safe, count);
     }
 
     for (line = 0; line < LINE_COUNT; line++) {
