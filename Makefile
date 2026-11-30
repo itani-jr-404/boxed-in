@@ -31,6 +31,8 @@ valgrind: $(OUTPUT)
 	valgrind $(VFLAGS) ./$(OUTPUT) < tests/win_game.txt
 	valgrind $(VFLAGS) ./$(OUTPUT) < tests/tie_game.txt
 	valgrind $(VFLAGS) ./$(OUTPUT) < tests/bad_input.txt
+	valgrind $(VFLAGS) ./$(OUTPUT) < tests/bot_game.txt
+	valgrind $(VFLAGS) ./$(OUTPUT) < tests/bot_bad_input.txt
 
 gdb: $(OUTPUT)
 	gdb -x debug/commands.gdb ./$(OUTPUT)
