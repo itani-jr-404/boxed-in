@@ -1,0 +1,35 @@
+Breakpoint 1 at 0x3dcc: file net.c, line 26.
+[New LWP 46]
+[Switching to LWP 46]
+
+Thread 2 "dotsandboxes" hit Breakpoint 1, storeMove (net=0xaaaae3270a60, move=0xffffa9d7f9a8) at net.c:26
+26	    int stored = 0;
+  Id   Target Id             Frame 
+  1    LWP 43 "dotsandboxes" __cp_end () at src/thread/aarch64/syscall_cp.s:30
+* 2    LWP 46 "dotsandboxes" storeMove (net=0xaaaae3270a60, move=0xffffa9d7f9a8) at net.c:26
+#0  storeMove (net=0xaaaae3270a60, move=0xffffa9d7f9a8) at net.c:26
+#1  0x0000aaaae3253fb0 in readMoves (arg=0xaaaae3270a60) at net.c:71
+#2  0x0000ffffa9de28d4 in start (p=0xffffa9d7fb00) at src/thread/pthread_create.c:207
+#3  0x0000ffffa9de0ccc in __clone () at src/thread/aarch64/clone.s:29
+Backtrace stopped: previous frame identical to this frame (corrupt stack?)
+$1 = {0, 1, 0, 2}
+[Switching to thread 1 (LWP 43)]
+#0  __cp_end () at src/thread/aarch64/syscall_cp.s:30
+warning: 30	src/thread/aarch64/syscall_cp.s: No such file or directory
+#0  __cp_end () at src/thread/aarch64/syscall_cp.s:30
+#1  0x0000ffffa9de18f4 in __syscall_cp_c (nr=<optimized out>, u=<optimized out>, v=<optimized out>, w=<optimized out>, x=<optimized out>, y=<optimized out>, z=<optimized out>) at src/thread/pthread_cancel.c:33
+#2  0x0000ffffa9de6ba0 in __clock_nanosleep (clk=0, flags=0, req=0x0, rem=0x0) at src/time/clock_nanosleep.c:33
+#3  __clock_nanosleep (clk=clk@entry=0, flags=flags@entry=0, req=<optimized out>, rem=<optimized out>) at src/time/clock_nanosleep.c:8
+#4  0x0000ffffa9de6fec in nanosleep (req=<optimized out>, rem=<optimized out>) at src/time/nanosleep.c:6
+#5  0x0000aaaae3253d8c in pause50ms () at net.c:19
+#6  0x0000aaaae325462c in waitMove (net=0xaaaae3270a60, r1=0xffffea677dd0, c1=0xffffea677dd4, r2=0xffffea677dd8, c2=0xffffea677ddc) at net.c:223
+#7  0x0000aaaae3251c18 in runGame (game=0xffffea677e40) at game.c:103
+#8  0x0000aaaae3251694 in main () at main.c:96
+[Switching to thread 2 (LWP 46)]
+#0  storeMove (net=0xaaaae3270a60, move=0xffffa9d7f9a8) at net.c:26
+26	    int stored = 0;
+readMoves (arg=0xaaaae3270a60) at net.c:73
+73	            start = end + 1;
+$2 = {fd = 4, reader = 0xffffa9d7fb20, lock = {__u = {__i = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, __vi = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0}, __p = {0x0, 0x0, 0x0, 0x0, 0x0}}}, hasMove = 1, move = {0, 1, 0, 2}, closed = 0}
+[LWP 46 exited]
+[Inferior 1 (process 43) exited normally]

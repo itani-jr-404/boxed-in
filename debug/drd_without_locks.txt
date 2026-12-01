@@ -1,0 +1,205 @@
+==7== drd, a thread error detector
+==7== Copyright (C) 2006-2024, and GNU GPL'd, by Bart Van Assche et al.
+==7== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==7== Command: ./dotsandboxes
+==7== 
+==7== Thread 2:
+==7== Conflicting store by thread 2 at 0x049463f8 size 4
+==7==    at 0x4003DB4: storeMove (net.c:36)
+==7==    by 0x4003EF7: readMoves (net.c:69)
+==7==    by 0x4916087: vgDrd_thread_wrapper (drd_pthread_intercepts.c:512)
+==7==    by 0x40838D3: start (pthread_create.c:207)
+==7==    by 0x4081CCB: ??? (clone.s:29)
+==7== Address 0x49463f8 is at offset 56 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 1)
+==7==    at 0x49162EC: pthread_create_intercept (drd_pthread_intercepts.c:647)
+==7==    by 0x49162EC: pthread_create (drd_pthread_intercepts.c:653)
+==7==    by 0x4004023: startNet (net.c:99)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment end (thread 1)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Thread 1:
+==7== Conflicting load by thread 1 at 0x049463f8 size 4
+==7==    at 0x40044C0: waitMove (net.c:206)
+==7==    by 0x4001B77: runGame (game.c:103)
+==7==    by 0x40015F3: main (main.c:96)
+==7== Address 0x49463f8 is at offset 56 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 2)
+==7==    at 0x4081CB8: ??? (clone.s:23)
+==7== Other segment end (thread 2)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Conflicting load by thread 1 at 0x049463fc size 4
+==7==    at 0x40044D0: waitMove (net.c:207)
+==7==    by 0x4001B77: runGame (game.c:103)
+==7==    by 0x40015F3: main (main.c:96)
+==7== Address 0x49463fc is at offset 60 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 2)
+==7==    at 0x4081CB8: ??? (clone.s:23)
+==7== Other segment end (thread 2)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Conflicting load by thread 1 at 0x04946400 size 4
+==7==    at 0x40044E0: waitMove (net.c:208)
+==7==    by 0x4001B77: runGame (game.c:103)
+==7==    by 0x40015F3: main (main.c:96)
+==7== Address 0x4946400 is at offset 64 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 2)
+==7==    at 0x4081CB8: ??? (clone.s:23)
+==7== Other segment end (thread 2)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Conflicting load by thread 1 at 0x04946404 size 4
+==7==    at 0x40044F0: waitMove (net.c:209)
+==7==    by 0x4001B77: runGame (game.c:103)
+==7==    by 0x40015F3: main (main.c:96)
+==7== Address 0x4946404 is at offset 68 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 2)
+==7==    at 0x4081CB8: ??? (clone.s:23)
+==7== Other segment end (thread 2)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Conflicting load by thread 1 at 0x04946408 size 4
+==7==    at 0x4004500: waitMove (net.c:210)
+==7==    by 0x4001B77: runGame (game.c:103)
+==7==    by 0x40015F3: main (main.c:96)
+==7== Address 0x4946408 is at offset 72 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 2)
+==7==    at 0x4081CB8: ??? (clone.s:23)
+==7== Other segment end (thread 2)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Conflicting store by thread 1 at 0x049463f8 size 4
+==7==    at 0x4004510: waitMove (net.c:211)
+==7==    by 0x4001B77: runGame (game.c:103)
+==7==    by 0x40015F3: main (main.c:96)
+==7== Address 0x49463f8 is at offset 56 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 2)
+==7==    at 0x4081CB8: ??? (clone.s:23)
+==7== Other segment end (thread 2)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Thread 2:
+==7== Conflicting load by thread 2 at 0x049463f8 size 4
+==7==    at 0x4003D54: storeMove (net.c:32)
+==7==    by 0x4003EF7: readMoves (net.c:69)
+==7==    by 0x4916087: vgDrd_thread_wrapper (drd_pthread_intercepts.c:512)
+==7==    by 0x40838D3: start (pthread_create.c:207)
+==7==    by 0x4081CCB: ??? (clone.s:29)
+==7== Address 0x49463f8 is at offset 56 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 1)
+==7==    at 0x49162EC: pthread_create_intercept (drd_pthread_intercepts.c:647)
+==7==    by 0x49162EC: pthread_create (drd_pthread_intercepts.c:653)
+==7==    by 0x4004023: startNet (net.c:99)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment end (thread 1)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Conflicting store by thread 2 at 0x049463fc size 4
+==7==    at 0x4003D90: storeMove (net.c:34)
+==7==    by 0x4003EF7: readMoves (net.c:69)
+==7==    by 0x4916087: vgDrd_thread_wrapper (drd_pthread_intercepts.c:512)
+==7==    by 0x40838D3: start (pthread_create.c:207)
+==7==    by 0x4081CCB: ??? (clone.s:29)
+==7== Address 0x49463fc is at offset 60 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 1)
+==7==    at 0x49162EC: pthread_create_intercept (drd_pthread_intercepts.c:647)
+==7==    by 0x49162EC: pthread_create (drd_pthread_intercepts.c:653)
+==7==    by 0x4004023: startNet (net.c:99)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment end (thread 1)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Thread 1:
+==7== Conflicting store by thread 1 at 0x0494640c size 4
+==7==    at 0x400457C: closeNet (net.c:228)
+==7==    by 0x4001EA7: endGame (game.c:163)
+==7==    by 0x40015FF: main (main.c:98)
+==7== Address 0x494640c is at offset 76 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 2)
+==7==    at 0x4081CB8: ??? (clone.s:23)
+==7== Other segment end (thread 2)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== Thread 2:
+==7== Conflicting store by thread 2 at 0x0494640c size 4
+==7==    at 0x4003F68: readMoves (net.c:81)
+==7==    by 0x4916087: vgDrd_thread_wrapper (drd_pthread_intercepts.c:512)
+==7==    by 0x40838D3: start (pthread_create.c:207)
+==7==    by 0x4081CCB: ??? (clone.s:29)
+==7== Address 0x494640c is at offset 76 from 0x49463c0. Allocation context:
+==7==    at 0x490DE34: malloc (vg_replace_malloc.c:446)
+==7==    by 0x4003FB7: startNet (net.c:89)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment start (thread 1)
+==7==    at 0x49162EC: pthread_create_intercept (drd_pthread_intercepts.c:647)
+==7==    by 0x49162EC: pthread_create (drd_pthread_intercepts.c:653)
+==7==    by 0x4004023: startNet (net.c:99)
+==7==    by 0x4004213: hostGame (net.c:151)
+==7==    by 0x4001483: askNetwork (main.c:50)
+==7==    by 0x40015B7: main (main.c:90)
+==7== Other segment end (thread 1)
+==7==    at 0x4081CFC: ??? (syscall_cp.s:30)
+==7== 
+==7== 
+==7== For lists of detected and suppressed errors, rerun with: -s
+==7== ERROR SUMMARY: 305 errors from 11 contexts (suppressed: 4 from 4)
