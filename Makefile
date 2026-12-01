@@ -1,23 +1,26 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -std=c11 -g
+CFLAGS = -Wall -Wextra -Werror -std=c11 -g -pthread
 OUTPUT = dotsandboxes
-SOURCES = main.c game.c board.c bot.c input.c
+SOURCES = main.c game.c board.c bot.c net.c input.c
 OBJECTS = $(SOURCES:.c=.o)
 VFLAGS = --leak-check=full --show-leak-kinds=all --track-origins=yes
 
 $(OUTPUT): $(OBJECTS)
-	$(CC) -o $@ $^
+	$(CC) -pthread -o $@ $^
 
-main.o: main.c game.h board.h bot.h input.h
+main.o: main.c game.h board.h bot.h net.h input.h
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-game.o: game.c game.h board.h bot.h input.h
+game.o: game.c game.h board.h bot.h net.h input.h
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 board.o: board.c board.h
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 bot.o: bot.c bot.h board.h
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+net.o: net.c net.h
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 input.o: input.c input.h

@@ -54,12 +54,21 @@ static void printWinner(const Game *game)
     } else {
         printf("It's a tie, %d boxes each.\n", game->scores[0]);
     }
+    if (game->net != NULL && game->scores[0] != game->scores[1]) {
+        if (game->scores[game->me] > game->scores[1 - game->me]) {
+            printf("You win!\n");
+        } else {
+            printf("You lose.\n");
+        }
+    }
 }
 
 int initGame(Game *game, int mode)
 {
     game->board = createBoard(BOX_ROWS, BOX_COLS);
     game->bot = NULL;
+    game->net = NULL;
+    game->me = 0;
     game->scores[0] = 0;
     game->scores[1] = 0;
     game->current = 0;
@@ -87,6 +96,16 @@ int runGame(Game *game)
             chooseMove(game->bot, game->board, &r1, &c1, &r2, &c2);
             printf("The bot draws a line from %d %d to %d %d\n",
                    r1, c1, r2, c2);
+        } else if (game->net != NULL && game->current != game->me) {
+            printf("Waiting for player %c's move...\n",
+                   playerName(game->current));
+            fflush(stdout);
+            if (!waitMove(game->net, &r1, &c1, &r2, &c2)) {
+                printf("The other player left the game.\n");
+                return 0;
+            }
+            printf("Player %c draws a line from %d %d to %d %d\n",
+                   playerName(game->current), r1, c1, r2, c2);
         } else {
             printf("Player %c's turn. Enter the row and column of the first "
                    "dot (e.g., A0 -> 0 0) and second dot:\n",
@@ -109,7 +128,16 @@ int runGame(Game *game)
             if (game->current == 1 && game->bot != NULL) {
                 return 0; /* the bot would pick the same line again */
             }
+            if (game->net != NULL && game->current != game->me) {
+                printf("The other player sent a wrong move.\n");
+                return 0;
+            }
             continue;
+        }
+        if (game->net != NULL && game->current == game->me
+            && !sendMove(game->net, r1, c1, r2, c2)) {
+            printf("Lost the connection to the other player.\n");
+            return 0;
         }
 
         gained = drawLine(game->board, r1, c1, r2, c2,
@@ -132,6 +160,8 @@ void endGame(Game *game)
 {
     freeBoard(game->board);
     freeBot(game->bot);
+    closeNet(game->net);
     game->board = NULL;
     game->bot = NULL;
+    game->net = NULL;
 }

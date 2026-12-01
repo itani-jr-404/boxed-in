@@ -55,3 +55,20 @@ int readChoice(int *choice)
     }
     return INPUT_OK;
 }
+
+/* reads one word, like an IP address, of at most WORD_SIZE - 1 characters */
+int readWord(char word[WORD_SIZE])
+{
+    char line[LINE_SIZE] = "";
+    char extra[2];
+    int status;
+
+    status = readLine(line);
+    if (status != INPUT_OK) {
+        return status;
+    }
+    if (strlen(line) > WORD_SIZE || sscanf(line, "%39s %1s", word, extra) != 1) {
+        return INPUT_BAD;
+    }
+    return INPUT_OK;
+}
