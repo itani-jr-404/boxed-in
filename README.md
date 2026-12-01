@@ -9,6 +9,7 @@ A console version of Dots and Boxes written in C. The board has 4 x 5 boxes
 
 Sprint 1: two-player game (Player A vs Player B).
 Sprint 2: play against a hard bot.
+Sprint 3 (bonus): play over the network on two machines, with a thread and a lock.
 
 ## Build and run
 
@@ -19,7 +20,8 @@ Sprint 2: play against a hard bot.
 
 ## How to play
 
-At the start choose `1` for two players or `2` to play against the bot. Against
+At the start choose `1` for two players on one machine, `2` to play against
+the bot, or `3` to play over the network. Against
 the bot you are player A and you start; the bot is B.
 
 On your turn, type the row and column of two dots next to each other, for
@@ -38,7 +40,8 @@ an existing line) is rejected and the same player is asked again.
 | `game.c/h` | turns, scores, winner |
 | `board.c/h` | board memory, printing, move checks, box completion |
 | `bot.c/h` | the bot: safe lines, the safe line search, the endgame search |
-| `input.c/h` | reads one move or a menu choice from the keyboard |
+| `net.c/h` | network game: host or join over TCP, reader thread and its lock |
+| `input.c/h` | reads one move, a menu choice or an IP address from the keyboard |
 | `tests/` | input files used for testing and Valgrind, `botmatch.c` |
 | `debug/` | GDB commands, Valgrind and GDB output, debugging notes |
 | `screenshots/` | screenshots from the Alpine VM: game, build, Valgrind, GDB (Sprint 2 in `sprint2/`) |
@@ -50,6 +53,9 @@ an existing line) is rejected and the same player is asked again.
     make gdb        # opens gdb with the breakpoints in debug/commands.gdb
     make gdb-bot    # same for the bot, with debug/bot_commands.gdb
     make match      # plays the bot against a greedy player 100 times
+    make net-test   # plays a game over the network on this machine
+    make drd        # checks the network thread for data races
+    make gdb-net    # hosts a game in gdb; run make net-join in another terminal
 
 See `debug/notes.md`.
 
@@ -69,6 +75,31 @@ it exits, init starts it again. A normal login is still available on tty2
 
 If the VM window is a serial console instead of a normal screen, run
 `sh alpine/setup.sh ttyAMA0` so the game starts there.
+
+## Network game (Sprint 3)
+
+One machine chooses `3` then `1` (host) and plays A. It waits for the other
+player on TCP port 5000. The other machine chooses `3` then `2` (join),
+types the host's IP address (find it on the host with `ip addr`) and plays
+B. Both machines show every move, the scores and the board, and at the end
+each one says who won.
+
+On your turn you type a move as usual. It is checked on your machine and
+then sent as one line, for example `MOVE 0 0 0 1`. The other machine checks
+it again before drawing it.
+
+**Thread and lock.** When the connection opens, `startNet` creates a reader
+thread (`pthread_create`) that reads the other player's lines with `read`
+and puts each move into a shared slot (`hasMove`, `move`). The main thread
+takes the move out in `waitMove`. The slot and the `closed` flag are shared
+by both threads, so every access is between `pthread_mutex_lock` and
+`pthread_mutex_unlock` on one mutex. If the other player leaves, `read`
+returns 0, the thread sets `closed`, and the game stops with "The other
+player left the game." `closeNet` shuts the socket down so the thread ends,
+then `pthread_join`s it and destroys the mutex.
+
+To try it with two VMs in UTM, keep both on the default "Shared Network"
+and use the host VM's `192.168.64.x` address.
 
 ## Bot strategy (Sprint 2)
 
@@ -136,3 +167,9 @@ Bot (L = number of lines = (R + 1) x C + R x (C + 1) = 49, B = R x C = 20):
   O(k) plus the positions not solved yet.
 - In practice a whole game of bot moves takes about 0.2 s.
 
+Network (Sprint 3):
+
+- Sending or receiving one move: O(1), one line of at most 20 bytes.
+- The reader thread does O(1) work per byte it receives. The main thread
+  checks the shared slot every 50 ms while it waits, and each check is O(1)
+  inside the lock.
