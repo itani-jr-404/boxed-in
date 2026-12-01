@@ -39,3 +39,28 @@ tty2 and installing the new build.
 | `14_botmatch.png` | `make match`: against a greedy player the bot wins 86, loses 8, ties 6 of 100 games |
 | `15_alpine_and_git.png` | Alpine 3.24.4 on aarch64 and the Sprint 2 commits in the cloned repo |
 | `16_install_and_autostart.png` | The new build copied to `/usr/local/bin`, and tty1 still runs the game in `/etc/inittab` |
+
+## Sprint 3 (`sprint3/`)
+
+Two Alpine VMs, `machine-a` (10.0.0.1, hosts, player A) and `machine-b`
+(10.0.0.2, joins, player B), booted with QEMU from the same disk and joined
+by a virtual network. Both cloned the repo and installed the new build.
+
+| File | What it shows |
+| --- | --- |
+| `01_two_vms_ping.png` | machine-b reaches machine-a: eth1 is 10.0.0.2 and `ping 10.0.0.1` answers |
+| `02_build_on_machine_a.png` | `git pull`, `make clean && make` with `net.c` and `-pthread`, no warnings |
+| `03_host_waiting.png` | machine-a: menu `3`, host, waiting for player B on port 5000 |
+| `04_join_connected.png` | machine-b: menu `3`, join, types 10.0.0.1, connected, waits for A |
+| `05_host_after_join.png` | machine-a: "Player B joined from 10.0.0.2.", A's turn |
+| `06_first_moves_machine_a.png` | machine-a after the first moves: B's move arrives over the network |
+| `07_first_moves_machine_b.png` | machine-b: A's move arrives, B plays 0 1 0 2, waits again |
+| `08_game_over_machine_a.png` | End of the full game on machine-a: A wins 13 to 7, "You win!" |
+| `09_game_over_machine_b.png` | The same end on machine-b: "You lose." |
+| `10_drd_machine_a.png` | DRD (thread error checker) on the host during a game: 0 errors |
+| `11_drd_machine_b.png` | DRD on the joining player at the same time: 0 errors |
+| `12_valgrind_machine_a.png` | Valgrind memcheck on the host: no leaks, 0 errors |
+| `13_valgrind_machine_b.png` | Valgrind memcheck on the joining player: 18 allocs, 18 frees, 0 errors |
+| `14_gdb_two_threads.png` | GDB: the reader thread stops in `storeMove` with B's move `{0, 1, 0, 2}`, `info threads`, and the main thread waiting in `waitMove` |
+| `15_gdb_shared_slot.png` | GDB: after `finish`, `print *net` shows `hasMove = 1` and the move in the slot |
+| `16_other_player_left.png` | The host quits GDB mid-game and machine-b prints "The other player left the game." |
