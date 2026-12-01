@@ -29,7 +29,7 @@ input.o: input.c input.h
 botmatch: tests/botmatch.c bot.o board.o
 	$(CC) $(CFLAGS) -o $@ $^
 
-.PHONY: clean valgrind gdb gdb-bot match
+.PHONY: clean valgrind gdb gdb-bot gdb-net net-join match net-test drd
 clean:
 	rm -f *.o $(OUTPUT) botmatch
 
@@ -39,12 +39,31 @@ valgrind: $(OUTPUT)
 	valgrind $(VFLAGS) ./$(OUTPUT) < tests/bad_input.txt
 	valgrind $(VFLAGS) ./$(OUTPUT) < tests/bot_game.txt
 	valgrind $(VFLAGS) ./$(OUTPUT) < tests/bot_bad_input.txt
+	valgrind $(VFLAGS) ./$(OUTPUT) < tests/net_win_host.txt > /dev/null & \
+	sleep 3; valgrind $(VFLAGS) ./$(OUTPUT) < tests/net_win_join.txt > /dev/null; wait
 
 gdb: $(OUTPUT)
 	gdb -x debug/commands.gdb ./$(OUTPUT)
 
 gdb-bot: $(OUTPUT)
 	gdb -x debug/bot_commands.gdb ./$(OUTPUT)
+
+# hosts a game in gdb; join it from another terminal (make net-join)
+gdb-net: $(OUTPUT)
+	gdb -x debug/net_commands.gdb ./$(OUTPUT)
+
+net-join: $(OUTPUT)
+	./$(OUTPUT) < tests/net_win_join.txt > /dev/null
+
+# plays tests/win_game.txt over the network on this machine
+net-test: $(OUTPUT)
+	./$(OUTPUT) < tests/net_win_host.txt > /dev/null & \
+	sleep 1; ./$(OUTPUT) < tests/net_win_join.txt | tail -n 4; wait
+
+# checks the network thread and the lock for data races
+drd: $(OUTPUT)
+	valgrind --tool=drd ./$(OUTPUT) < tests/net_win_host.txt > /dev/null & \
+	sleep 3; valgrind --tool=drd ./$(OUTPUT) < tests/net_win_join.txt > /dev/null; wait
 
 match: botmatch
 	./botmatch 100
